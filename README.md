@@ -219,7 +219,8 @@ Notebook: [`notebooks/correction_ml.ipynb`](notebooks/correction_ml.ipynb) (Ché
 - Features, forecast values only: mean wind and gusts of both models, min/max forecast wind
   from t−3 h to t+3 h, direction (sine/cosine), hour and month (cyclically encoded).
 - Model: `HistGradientBoostingRegressor` (scikit-learn), simple settings, identical for the three forecasts.
-- Baselines: **raw** forecast and **mean-bias** correction (learned on the training years).
+- Baselines, learned on the training years: **raw** forecast, **mean-bias** correction,
+  and **linear regression** of the observed wind on the forecast wind (a correction that depends on wind strength).
 - **Temporal** split: years run from November to October. Leave-one-year-out cross-validation on 2023, 2024 and 2025
   (never a random shuffle, which would leak near-identical hours of the same day).
   The Nov. 2025 – Oct. 2026 year is held out as the **final test**, evaluated only once.
@@ -227,16 +228,19 @@ Notebook: [`notebooks/correction_ml.ipynb`](notebooks/correction_ml.ipynb) (Ché
 **Cross-validation results** (average over the 3 years, [`results/cv_correction_vent_chemoulin.csv`](results/cv_correction_vent_chemoulin.csv),
 per-year detail in `cv_correction_vent_chemoulin_par_annee.csv`):
 
-| Hours | Forecast | Raw MAE (kn) | Mean-bias MAE (kn) | Gradient boosting MAE (kn) |
-|---|---|---|---|---|
-| sailable | AROME | 4.41 | 3.87 | **2.18** |
-| sailable | GFS | 4.10 | 4.41 | **2.18** |
-| all | AROME | 2.99 | 3.02 | **1.67** |
-| all | GFS | 3.52 | 3.51 | **1.67** |
+| Hours | Forecast | Raw MAE (kn) | Mean-bias MAE (kn) | Linear regression MAE (kn) | Gradient boosting MAE (kn) |
+|---|---|---|---|---|---|
+| sailable | AROME | 4.41 | 3.87 | 3.23 | **2.18** |
+| sailable | GFS | 4.10 | 4.41 | 4.15 | **2.18** |
+| all | AROME | 2.99 | 3.02 | 2.78 | **1.67** |
+| all | GFS | 3.52 | 3.51 | 3.47 | **1.67** |
 
-- Gradient boosting roughly halves the MAE and brings the sailable-hours bias from −3/−4 kn down to about −0.2 kn.
-- The simple mean-bias correction barely helps (it even worsens GFS on sailable hours): the error depends on the situation
-  (direction, strength, hour), not on a constant offset.
+- The simple mean-bias correction barely helps (it even worsens GFS on sailable hours): the models overestimate
+  light winds and underestimate strong winds, so a constant offset cannot correct the error.
+- Linear regression, which corrects according to wind strength, clearly improves AROME (4.41 → 3.23 kn on sailable hours)
+  but not GFS. A bias of −1.8 to −2.8 kn remains on sailable hours.
+- Gradient boosting does another 1 kn better than the best regression (−33%), consistently over the 3 years
+  (2.10 to 2.25 kn), and brings the sailable-hours bias down to about −0.2 kn.
 - All three variants get the same score: they receive the same features (both models), so gradient boosting
   rebuilds the same wind whatever the starting forecast.
 - Final test on Nov. 2025 – Oct. 2026: to do.

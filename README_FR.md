@@ -219,7 +219,8 @@ Notebook : [`notebooks/correction_ml.ipynb`](notebooks/correction_ml.ipynb) (sta
 - Features, uniquement des valeurs prévues : vent moyen et rafales des deux modèles, min/max du vent prévu
   de t−3 h à t+3 h, direction (sinus/cosinus), heure et mois (codés en cycle).
 - Modèle : `HistGradientBoostingRegressor` (scikit-learn), réglages simples et identiques pour les trois prévisions.
-- Bases de comparaison : prévision **brute** et correction du **biais moyen** (appris sur les années d'entraînement).
+- Bases de comparaison, apprises sur les années d'entraînement : prévision **brute**, correction du **biais moyen**,
+  et **régression linéaire** du vent mesuré sur le vent prévu (correction qui dépend de la force du vent).
 - Découpage **temporel** : années de novembre à octobre. Validation croisée « leave-one-year-out » sur 2023, 2024 et 2025
   (jamais de mélange aléatoire, qui ferait fuiter des heures quasi identiques du même jour).
   L'année nov. 2025 – oct. 2026 est gardée de côté comme **test final**, évalué une seule fois.
@@ -227,16 +228,19 @@ Notebook : [`notebooks/correction_ml.ipynb`](notebooks/correction_ml.ipynb) (sta
 **Résultats en validation croisée** (moyenne des 3 années, [`results/cv_correction_vent_chemoulin.csv`](results/cv_correction_vent_chemoulin.csv),
 détail par année dans `cv_correction_vent_chemoulin_par_annee.csv`) :
 
-| Heures | Prévision | MAE brut (kn) | MAE biais moyen (kn) | MAE gradient boosting (kn) |
-|---|---|---|---|---|
-| navigables | AROME | 4,41 | 3,87 | **2,18** |
-| navigables | GFS | 4,10 | 4,41 | **2,18** |
-| toutes | AROME | 2,99 | 3,02 | **1,67** |
-| toutes | GFS | 3,52 | 3,51 | **1,67** |
+| Heures | Prévision | MAE brut (kn) | MAE biais moyen (kn) | MAE régression linéaire (kn) | MAE gradient boosting (kn) |
+|---|---|---|---|---|---|
+| navigables | AROME | 4,41 | 3,87 | 3,23 | **2,18** |
+| navigables | GFS | 4,10 | 4,41 | 4,15 | **2,18** |
+| toutes | AROME | 2,99 | 3,02 | 2,78 | **1,67** |
+| toutes | GFS | 3,52 | 3,51 | 3,47 | **1,67** |
 
-- Le gradient boosting divise la MAE par environ 2 et ramène le biais des heures navigables de −3 à −4 kn à environ −0,2 kn.
-- La simple correction du biais moyen n'aide presque pas (elle dégrade même GFS en navigable) : l'erreur dépend de la situation
-  (direction, force, heure), pas d'un décalage constant.
+- La simple correction du biais moyen n'aide presque pas (elle dégrade même GFS en navigable) : les modèles surestiment
+  les vents faibles et sous-estiment les vents forts, donc un décalage constant ne peut pas corriger l'erreur.
+- La régression linéaire, qui corrige selon la force du vent, améliore nettement AROME (4,41 → 3,23 kn en navigable)
+  mais pas GFS. Il reste un biais de −1,8 à −2,8 kn sur les heures navigables.
+- Le gradient boosting fait encore 1 kn de mieux que la meilleure régression (−33 %), de façon stable sur les 3 années
+  (2,10 à 2,25 kn), et ramène le biais des heures navigables à environ −0,2 kn.
 - Les trois variantes donnent le même score : elles reçoivent les mêmes features (les deux modèles), donc le gradient boosting
   reconstruit le même vent quelle que soit la prévision de départ.
 - Test final sur nov. 2025 – oct. 2026 : à faire.
