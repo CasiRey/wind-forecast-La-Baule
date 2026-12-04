@@ -243,6 +243,17 @@ détail par année dans `cv_correction_vent_chemoulin_par_annee.csv`) :
   (2,10 à 2,25 kn), et ramène le biais des heures navigables à environ −0,2 kn.
 - Les trois variantes donnent le même score : elles reçoivent les mêmes features (les deux modèles), donc le gradient boosting
   reconstruit le même vent quelle que soit la prévision de départ.
+
+**Ce qu'utilise le modèle** (importance par permutation sur les heures navigables des années validées,
+[`results/importance_features_gb_chemoulin.csv`](results/importance_features_gb_chemoulin.csv)) :
+
+![Importance des features du gradient boosting](grafics/importance_features_gb_chemoulin.png)
+
+- La **direction prévue** domine : mélanger sa composante est-ouest (sinus) augmente la MAE de 0,31 kn pour AROME
+  et de 0,25 kn pour GFS. L'erreur dépend surtout de l'exposition de la station : vent de mer ou vent de terre.
+- Le **désaccord AROME-GFS** vient ensuite (0,19 kn) : il signale les phénomènes locaux (brise thermique, effet de côte).
+- L'heure et le mois n'apportent presque rien. Le classement est le même chacune des 3 années.
+
 - Test final sur nov. 2025 – oct. 2026 : à faire.
 
 ## Limites

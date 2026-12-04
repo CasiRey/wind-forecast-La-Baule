@@ -243,6 +243,17 @@ per-year detail in `cv_correction_vent_chemoulin_par_annee.csv`):
   (2.10 to 2.25 kn), and brings the sailable-hours bias down to about −0.2 kn.
 - All three variants get the same score: they receive the same features (both models), so gradient boosting
   rebuilds the same wind whatever the starting forecast.
+
+**What the model relies on** (permutation importance on the sailable hours of the validation years,
+[`results/importance_features_gb_chemoulin.csv`](results/importance_features_gb_chemoulin.csv)):
+
+![Gradient boosting feature importance](grafics/importance_features_gb_chemoulin.png)
+
+- The **forecast direction** dominates: shuffling its east-west component (sine) raises the MAE by 0.31 kn for AROME
+  and by 0.25 kn for GFS. The error mostly depends on the station's exposure: sea wind or land wind.
+- The **AROME-GFS disagreement** comes next (0.19 kn): it flags local phenomena (thermal breeze, coastal effects).
+- Hour and month add almost nothing. The ranking is the same in each of the 3 years.
+
 - Final test on Nov. 2025 – Oct. 2026: to do.
 
 ## Limitations
