@@ -270,6 +270,15 @@ per-year detail in `cv_correction_vent_chemoulin_par_annee.csv`):
 - The test year is easier for the raw models (3.85 kn vs 4.41 kn in cross-validation), but the ranking
   of the methods is the same.
 
+**Example: the gale of 24 Oct. 2026** (a test-year day picked among the windiest):
+
+![Raw forecasts, corrected wind and observations on 24 Oct. 2026](grafics/journee_type_correction_vent_2026-10-24.png)
+
+AROME and GFS underestimate the wind by almost 10 kn late in the day. The corrected wind follows the Chémoulin
+observations: over the day, the MAE drops from 7.5 kn (raw AROME) to 1.9 kn. This is an extreme day where the gain
+is especially visible; over the whole test year, the sailable-hours MAE drops from 3.85 to 2.07 kn.
+The Winds-Up beacon, more sheltered, measures less wind than Chémoulin.
+
 ## Limitations
 
 - **Very short lead time**: the Historical Forecast API only keeps the first hours of each run.

@@ -270,6 +270,15 @@ détail par année dans `cv_correction_vent_chemoulin_par_annee.csv`) :
 - L'année de test est plus facile pour les modèles bruts (3,85 kn contre 4,41 kn en validation), mais le classement
   des méthodes est le même.
 
+**Exemple : le coup de vent du 24/10/2026** (jour de l'année de test choisi parmi les plus ventés) :
+
+![Prévisions brutes, vent corrigé et mesures le 24/10/2026](grafics/journee_type_correction_vent_2026-10-24.png)
+
+AROME et GFS sous-estiment le vent de près de 10 kn en fin de journée. Le vent corrigé suit la mesure de Chémoulin :
+sur la journée, la MAE passe de 7,5 kn (AROME brut) à 1,9 kn. C'est un jour extrême, où le gain est particulièrement
+visible ; sur toute l'année de test, la MAE des heures navigables passe de 3,85 à 2,07 kn.
+La balise Winds-Up, plus abritée, mesure moins de vent que Chémoulin.
+
 ## Limites
 
 - **Échéance très courte** : l'API Historical Forecast ne garde que les premières heures de chaque run.
