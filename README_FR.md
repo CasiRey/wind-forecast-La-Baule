@@ -254,7 +254,21 @@ détail par année dans `cv_correction_vent_chemoulin_par_annee.csv`) :
 - Le **désaccord AROME-GFS** vient ensuite (0,19 kn) : il signale les phénomènes locaux (brise thermique, effet de côte).
 - L'heure et le mois n'apportent presque rien. Le classement est le même chacune des 3 années.
 
-- Test final sur nov. 2025 – oct. 2026 : à faire.
+**Test final** sur nov. 2025 – oct. 2026, année jamais vue par le modèle, évaluée une seule fois avec les choix figés
+([`results/test_correction_vent_chemoulin.csv`](results/test_correction_vent_chemoulin.csv)) :
+
+| Heures | Prévision | MAE brut (kn) | MAE biais moyen (kn) | MAE régression linéaire (kn) | MAE gradient boosting (kn) |
+|---|---|---|---|---|---|
+| navigables | AROME | 3,85 | 3,38 | 3,06 | **2,07** |
+| navigables | GFS | 3,79 | 4,05 | 3,91 | **2,09** |
+| toutes | AROME | 2,84 | 2,86 | 2,75 | **1,64** |
+| toutes | GFS | 3,45 | 3,41 | 3,43 | **1,65** |
+
+- Le test confirme la validation croisée (2,07 kn contre 2,18 kn sur les heures navigables) : pas de sur-apprentissage.
+- Sur les heures navigables, le gradient boosting fait 1 kn de mieux que la meilleure baseline (−32 %) et presque 2 kn
+  de mieux que la prévision brute d'AROME (−46 %). Le biais passe de −3,2 kn à −0,2 kn.
+- L'année de test est plus facile pour les modèles bruts (3,85 kn contre 4,41 kn en validation), mais le classement
+  des méthodes est le même.
 
 ## Limites
 

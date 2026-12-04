@@ -254,7 +254,21 @@ per-year detail in `cv_correction_vent_chemoulin_par_annee.csv`):
 - The **AROME-GFS disagreement** comes next (0.19 kn): it flags local phenomena (thermal breeze, coastal effects).
 - Hour and month add almost nothing. The ranking is the same in each of the 3 years.
 
-- Final test on Nov. 2025 – Oct. 2026: to do.
+**Final test** on Nov. 2025 – Oct. 2026, a year the model never saw, evaluated only once with frozen choices
+([`results/test_correction_vent_chemoulin.csv`](results/test_correction_vent_chemoulin.csv)):
+
+| Hours | Forecast | Raw MAE (kn) | Mean-bias MAE (kn) | Linear regression MAE (kn) | Gradient boosting MAE (kn) |
+|---|---|---|---|---|---|
+| sailable | AROME | 3.85 | 3.38 | 3.06 | **2.07** |
+| sailable | GFS | 3.79 | 4.05 | 3.91 | **2.09** |
+| all | AROME | 2.84 | 2.86 | 2.75 | **1.64** |
+| all | GFS | 3.45 | 3.41 | 3.43 | **1.65** |
+
+- The test confirms cross-validation (2.07 kn vs 2.18 kn on sailable hours): no overfitting.
+- On sailable hours, gradient boosting is 1 kn better than the best baseline (−32%) and almost 2 kn better
+  than the raw AROME forecast (−46%). The bias goes from −3.2 kn to −0.2 kn.
+- The test year is easier for the raw models (3.85 kn vs 4.41 kn in cross-validation), but the ranking
+  of the methods is the same.
 
 ## Limitations
 

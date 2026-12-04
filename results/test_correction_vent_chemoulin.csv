@@ -1,0 +1,25 @@
+prévision,méthode,sous-ensemble,heures,biais (kn),MAE (kn),RMSE (kn)
+arome,brut,toutes,8758,-0.41,2.84,3.64
+arome,brut,navigables,2878,-3.24,3.85,4.76
+arome,biais moyen,toutes,8758,0.35,2.86,3.63
+arome,biais moyen,navigables,2878,-2.48,3.38,4.29
+arome,régression linéaire,toutes,8758,0.37,2.75,3.53
+arome,régression linéaire,navigables,2878,-1.16,3.06,3.9
+arome,gradient boosting,toutes,8758,0.12,1.64,2.23
+arome,gradient boosting,navigables,2878,-0.19,2.07,2.76
+gfs,brut,toutes,8758,0.65,3.45,4.32
+gfs,brut,navigables,2878,-2.38,3.79,4.68
+gfs,biais moyen,toutes,8758,0.15,3.41,4.27
+gfs,biais moyen,navigables,2878,-2.88,4.05,4.96
+gfs,régression linéaire,toutes,8758,0.13,3.43,4.3
+gfs,régression linéaire,navigables,2878,-2.29,3.91,4.78
+gfs,gradient boosting,toutes,8758,0.11,1.65,2.25
+gfs,gradient boosting,navigables,2878,-0.21,2.09,2.8
+moy,brut,toutes,8758,0.12,2.98,3.75
+moy,brut,navigables,2878,-2.81,3.63,4.47
+moy,biais moyen,toutes,8758,0.25,2.99,3.75
+moy,biais moyen,navigables,2878,-2.68,3.56,4.39
+moy,régression linéaire,toutes,8758,0.24,2.92,3.67
+moy,régression linéaire,navigables,2878,-1.47,3.22,3.93
+moy,gradient boosting,toutes,8758,0.11,1.64,2.23
+moy,gradient boosting,navigables,2878,-0.21,2.07,2.77
